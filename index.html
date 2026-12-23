@@ -162,6 +162,87 @@ h2.section-title .en{font-size:17px}
 .about-box h2 .en{font-size:15px}
 .about-box p{font-size:14px;color:var(--dim);line-height:1.65;margin:8px 0 0}
 
+/* Draw a card */
+.draw-section{margin-top:18px;border-radius:var(--radius);background:var(--surface);padding:18px 16px 20px}
+.draw-section h2{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900;margin:0;line-height:1.3}
+.draw-section h2 .en{font-size:17px}
+.draw-stage{position:relative;width:min(300px,80vw);margin:20px auto 0}
+.deck-card{
+  position:absolute;inset:0;border-radius:18px;background:#14532d;
+  border:1px solid rgba(0,0,0,.25);box-shadow:0 6px 18px rgba(0,0,0,.22);
+}
+.deck-card-a{transform:rotate(-7deg) translate(-6px,4px)}
+.deck-card-b{transform:rotate(5deg) translate(6px,3px)}
+.draw-card{
+  position:relative;display:block;width:100%;border-radius:18px;overflow:hidden;
+  border:1px solid var(--border);background:var(--card);box-shadow:0 10px 26px rgba(0,0,0,.20);
+  text-align:left;padding:0;
+}
+.draw-back{
+  aspect-ratio:5/6;color:#f7ecd4;background-color:#14532d;
+  background-image:radial-gradient(rgba(247,236,212,.20) 1.6px,transparent 1.7px);
+  background-size:18px 18px;
+}
+.draw-back-inner{
+  position:absolute;inset:12px;border:2px solid var(--amber);border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  text-align:center;padding:16px;
+}
+.draw-back-corner{position:absolute;font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;color:var(--amber)}
+.draw-back-corner.tl{top:10px;left:13px}
+.draw-back-corner.br{bottom:10px;right:13px;transform:rotate(180deg)}
+.draw-medallion{
+  width:104px;height:104px;border-radius:999px;border:2px solid var(--amber);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Noto Serif TC",serif;font-size:56px;font-weight:900;line-height:1;
+  background:rgba(0,0,0,.18);
+}
+.draw-back-title{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:900;line-height:1.4;margin:0}
+.draw-back-title .en{display:block;font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:700;letter-spacing:.14em}
+.draw-back-hint{font-size:13px;margin:0;opacity:.92}
+.draw-front img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.draw-front-body{padding:13px 15px 15px}
+.draw-front-title{font-family:"Noto Serif TC",serif;font-size:23px;font-weight:900;line-height:1.35;margin:0}
+.draw-front-title-en{font-size:15px;color:var(--dim);margin:2px 0 0;line-height:1.45}
+.draw-time{font-size:14px;font-weight:900;margin:9px 0 0;line-height:1.55}
+.draw-time .en{font-weight:400;color:var(--dim)}
+.draw-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:18px}
+.draw-actions .btn{flex:1 1 150px;max-width:260px}
+.draw-actions .btn-surface{background:var(--card);border:1px solid var(--border)}
+.draw-add{max-width:460px;margin:16px auto 0;border-top:1px solid var(--border);padding-top:14px;text-align:center}
+.draw-add-label{font-weight:900;margin:0}
+.draw-add-label .en{font-weight:400;color:var(--dim)}
+.draw-add .chip-row{justify-content:center}
+.draw-add .btn{margin-top:12px;width:100%}
+.draw-note{font-size:14px;font-weight:900;color:var(--accent);margin:12px 0 0;line-height:1.6}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes draw-shuffle-a{
+  0%,100%{transform:rotate(-7deg) translate(-6px,4px)}
+  50%{transform:rotate(-13deg) translate(-20px,-4px)}
+}
+@keyframes draw-shuffle-b{
+  0%,100%{transform:rotate(5deg) translate(6px,3px)}
+  50%{transform:rotate(12deg) translate(20px,-5px)}
+}
+@keyframes draw-shuffle-main{
+  0%,100%{transform:translateX(0) rotate(0)}
+  25%{transform:translateX(-7px) rotate(-2.5deg)}
+  75%{transform:translateX(7px) rotate(2.5deg)}
+}
+.draw-stage.shuffling .deck-card-a{animation:draw-shuffle-a .22s ease-in-out infinite}
+.draw-stage.shuffling .deck-card-b{animation:draw-shuffle-b .22s ease-in-out infinite reverse}
+.draw-stage.shuffling .draw-card{animation:draw-shuffle-main .22s ease-in-out infinite}
+@keyframes draw-flip{
+  0%{transform:perspective(900px) rotateY(88deg) scale(.96)}
+  60%{transform:perspective(900px) rotateY(-7deg) scale(1.015)}
+  100%{transform:perspective(900px) rotateY(0) scale(1)}
+}
+.draw-card.flip{animation:draw-flip .65s ease-out}
+@media (prefers-reduced-motion:reduce){
+  .draw-stage.shuffling .deck-card-a,.draw-stage.shuffling .deck-card-b,
+  .draw-stage.shuffling .draw-card,.draw-card.flip{animation:none}
+}
+
 /* Plan */
 .day-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
 .day-btn{border-radius:12px;background:var(--surface);padding:8px 1px;text-align:center;min-height:64px}
@@ -286,7 +367,7 @@ h2.section-title .en{font-size:17px}
 .picker-item>span:first-child{min-width:0;overflow-wrap:anywhere}
 .ing-list li>span:first-child{overflow-wrap:anywhere}
 @media print{
-  .main-nav,.site-header,.heart-btn,.back-btn,.zoom-hint,.add-plan{display:none !important}
+  .main-nav,.site-header,.heart-btn,.back-btn,.zoom-hint,.add-plan,.draw-actions,.draw-add{display:none !important}
   body{padding-bottom:0}
   .detail-overlay{position:static;overflow:visible}
 }
@@ -462,6 +543,8 @@ var ui = {
   cat:"全部", query:"", diff:0, maxTime:0, source:"全部來源",
   planDate:today, pickMeal:null, pickQuery:"",
   buyDate:today, showSuggest:false,
+  drawId:null, drawMeal:(new Date().getHours() < 14 ? "午餐" : "晚餐"),
+  drawFlip:false, drawBusy:false,
   detailDate:today, detailMeal:"晚餐", detailAdded:""
 };
 var byId = {}, bySlug = {};
@@ -565,17 +648,114 @@ function todaySuggestions(){
     .sort(function(a,b){ return b.have - a.have || a.missing.length - b.missing.length; })
     .slice(0, 6);
 }
+function drawSectionHtml(){
+  var r = ui.drawId != null ? byId[ui.drawId] : null;
+  var flip = ui.drawFlip;
+  ui.drawFlip = false;
+  var h = '<section class="draw-section" aria-label="抽卡決定今日煮什麼 Draw a card: what to cook today">';
+  h += '<h2>抽卡決定今日煮什麼 <span class="en">Draw a Card: What to Cook Today?</span></h2>';
+  h += '<p class="lede">唔知煮咩好？抽一張卡，交畀運氣決定。<br />Can\'t decide? Draw a card and let luck choose.</p>';
+  h += '<div class="draw-stage" id="draw-stage">' +
+    '<span class="deck-card deck-card-a" aria-hidden="true"></span>' +
+    '<span class="deck-card deck-card-b" aria-hidden="true"></span>';
+  if (!r){
+    h += '<button type="button" class="draw-card draw-back" data-action="draw" ' +
+      'aria-label="抽一張卡 Draw a card">' +
+      '<span class="draw-back-inner">' +
+        '<span class="draw-back-corner tl" aria-hidden="true">食</span>' +
+        '<span class="draw-back-corner br" aria-hidden="true">食</span>' +
+        '<span class="draw-medallion" aria-hidden="true">食</span>' +
+        '<span class="draw-back-title">今日煮什麼<span class="en">WHAT TO COOK TODAY</span></span>' +
+        '<span class="draw-back-hint">撳一下抽卡 · Tap to draw</span>' +
+      "</span></button>";
+  } else {
+    h += '<article class="draw-card draw-front' + (flip ? " flip" : "") + '">' +
+      '<div class="card-media">' +
+        '<button type="button" class="card-media-btn" data-action="open" data-slug="' + esc(r.slug) + '"' +
+          ' aria-label="睇' + esc(r.titleZh) + "食譜 View recipe " + esc(r.titleEn) + '">' +
+          '<img src="' + esc(r.img) + '" alt="' + esc(r.titleZh + " " + r.titleEn) + '" />' +
+        "</button>" + heartBtn(r, true) +
+      "</div>" +
+      '<div class="draw-front-body">' +
+        '<h3 class="draw-front-title">' + esc(r.titleZh) + "</h3>" +
+        '<p class="draw-front-title-en">' + esc(r.titleEn) + "</p>" +
+        '<div class="meta-tags">' +
+          '<span class="tag tag-cat">' + esc(r.category) + " " + esc(CAT_EN[r.category] || "") + "</span>" +
+          '<span class="tag">難度 ' + DIFF[r.difficulty] + " · " + DIFF_EN[r.difficulty] + "</span>" +
+        "</div>" +
+        '<p class="draw-time">共需 Total ' + (r.prepMin + r.cookMin) + " 分鐘 min" +
+          ' <span class="en">（準備 Prep ' + r.prepMin + " 分鐘 min · 煮 Cook " + r.cookMin + " 分鐘 min）</span></p>" +
+      "</div></article>";
+  }
+  h += "</div>";
+  h += '<p class="sr-only" aria-live="polite">' +
+    (r ? "抽中 " + esc(r.titleZh) + " " + esc(r.titleEn) + "，共需 " + (r.prepMin + r.cookMin) +
+      " 分鐘。You drew " + esc(r.titleEn) + ", total " + (r.prepMin + r.cookMin) + " minutes." : "") +
+    "</p>";
+  if (!r){
+    h += '<div class="draw-actions">' +
+      '<button type="button" class="btn btn-red" data-action="draw">抽一張卡 · Draw a card</button></div>';
+  } else {
+    var already = store.schedule.some(function(s){
+      return s.date === today && s.meal === ui.drawMeal && s.recipeId === r.id;
+    });
+    h += '<div class="draw-actions">' +
+      '<button type="button" class="btn btn-accent" data-action="open" data-slug="' + esc(r.slug) + '">睇食譜 · View recipe</button>' +
+      '<button type="button" class="btn btn-surface" data-action="draw">再抽一張 · Draw again</button>' +
+      "</div>";
+    h += '<div class="draw-add">' +
+      '<p class="draw-add-label">加入今日排程 <span class="en">Add to today\'s plan</span></p>' +
+      '<div class="chip-row">';
+    ["午餐","晚餐"].forEach(function(meal){
+      var active = ui.drawMeal === meal;
+      h += '<button type="button" class="chip chip-outline' + (active ? " active" : "") +
+        '" data-action="draw-meal" data-meal="' + meal + '" aria-pressed="' + active + '">' +
+        meal + ' <span class="en">' + MEAL_EN[meal] + "</span></button>";
+    });
+    h += "</div>";
+    if (already){
+      h += '<p class="draw-note">已加入今日' + ui.drawMeal + " ✓ Added to today's " +
+        MEAL_EN[ui.drawMeal].toLowerCase() + "</p>";
+    } else {
+      h += '<button type="button" class="btn btn-red" data-action="schedule" data-date="' + today +
+        '" data-meal="' + ui.drawMeal + '" data-id="' + r.id + '">加入今日' + ui.drawMeal +
+        " · Add to today's " + MEAL_EN[ui.drawMeal].toLowerCase() + "</button>";
+    }
+    h += "</div>";
+  }
+  return h + "</section>";
+}
+function drawCard(){
+  if (ui.drawBusy || !RECIPES.length) return;
+  var pool = RECIPES.filter(function(r){ return r.id !== ui.drawId; });
+  var pick = pool[Math.floor(Math.random() * pool.length)] || RECIPES[0];
+  var preload = new Image();
+  preload.src = pick.img;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  ui.drawBusy = true;
+  var stage = document.getElementById("draw-stage");
+  if (stage && !reduced) stage.classList.add("shuffling");
+  setTimeout(function(){
+    ui.drawId = pick.id;
+    ui.drawFlip = !reduced;
+    ui.drawBusy = false;
+    render();
+    var again = document.querySelector('.draw-actions [data-action="draw"]');
+    if (again && again.focus) again.focus({preventScroll:true});
+  }, reduced ? 0 : 680);
+}
 function renderToday(){
   var sched = store.schedule.filter(function(s){ return s.date === today; });
   var h = '<div class="narrow page">';
   h += '<p class="date-line">' + esc(prettyDate(today)) + "</p>";
   h += '<h1 class="page-title">今日煮咩好？<span class="en">What to cook today?</span></h1>';
+  h += drawSectionHtml();
 
   h += '<section class="today-menu" aria-label="今日餐單 Today\'s menu">';
   h += '<h2>今日餐單 <span class="en">Today\'s Menu</span></h2>';
   if (!sched.length){
-    h += '<p class="note">今日仲未排餸。用下面一鍵代選，或者去食譜揀一道加入。<br />' +
-      "Nothing planned for today yet. Use the picker below, or choose a recipe.</p>";
+    h += '<p class="note">今日仲未排餸。上面抽張卡，或者去食譜揀一道加入。<br />' +
+      "Nothing planned for today yet. Draw a card above, or choose a recipe.</p>";
     h += '<p style="margin:14px 0 0"><button type="button" class="btn btn-white" data-action="tab" data-tab="recipes">去揀食譜 · Choose a recipe</button></p>';
   } else {
     h += '<ul class="today-list">';
@@ -1153,6 +1333,8 @@ document.addEventListener("click", function(e){
     render();
   }
   else if (action === "suggest"){ ui.showSuggest = true; render(); }
+  else if (action === "draw") drawCard();
+  else if (action === "draw-meal"){ ui.drawMeal = el.getAttribute("data-meal"); render(); }
   else if (action === "schedule"){
     setSchedule(el.getAttribute("data-date"), el.getAttribute("data-meal"), Number(el.getAttribute("data-id")), true);
     render();
